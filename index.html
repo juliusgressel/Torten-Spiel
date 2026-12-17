@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tötenspiel</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eee4,#1a0609);--field:light-dark(#6b1020,#3a0b13);--onfield:#f8ece6;--ink:light-dark(#22090d,#f3e6e0);--mute:light-dark(#76605f,#c3a7a6);--paper:light-dark(#fffdf8,#f6efe3);--pink:light-dark(#d6244a,#ff5c7a);--line:light-dark(#dccfc0,#4a1a22);--card:light-dark(#fff,#260a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.top{background:var(--field);color:var(--onfield);padding:18px max(4vw,16px) 0}
+.top .in{max-width:620px;margin:0 auto}
+h1{font:400 clamp(34px,8vw,48px)/1.05 "Special Elite",Georgia,monospace;margin:0 0 4px}
+.sub{color:#e9c9c9;font-size:15px;margin:0 0 14px}
+nav{display:flex;gap:4px}
+nav button{flex:1;border:0;background:none;color:#f0d6d6;padding:12px 6px;min-height:46px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{max-width:620px;margin:0 auto;padding:20px max(4vw,16px) 48px}
+.slip{background:var(--paper);color:#22090d;border-radius:4px;padding:26px 22px 22px;box-shadow:0 2px 0 #0002,0 18px 40px #0003;transform:rotate(-1.2deg);position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;margin:6px 4px 22px}
+.slip::before{content:"";position:absolute;top:-9px;left:50%;width:80px;height:22px;margin-left:-40px;background:#f1d98a;opacity:.75;transform:rotate(3deg)}
+.slip .lab{font-size:13px;color:#7a5a58;letter-spacing:.02em}
+.slip .big{font:400 clamp(28px,7.5vw,40px)/1.1 "Special Elite",monospace;margin:2px 0 14px;overflow-wrap:anywhere}
+.slip .big.w{color:#b3132f}
+.slip.hide .big{filter:blur(14px);user-select:none}
+.slip .tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 22px "Special Elite",monospace;color:#6b1020}
+.slip:not(.hide) .tap{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.alert{background:var(--pink);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px}
+.alert b{display:block;font-size:18px;margin-bottom:6px}
+h2{font:400 24px/1.1 "Special Elite",monospace;margin:22px 0 10px}
+.btn{min-height:46px;border:0;border-radius:12px;background:var(--field);color:var(--onfield);font-weight:700;padding:0 18px;cursor:pointer}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.ghost{background:none;border:1px solid currentColor;color:inherit;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+input[type=text]{flex:1 1 200px;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+li .t{flex:1;overflow-wrap:anywhere}
+li small{color:var(--mute);font-size:14px}
+li .x{border:0;background:none;color:var(--pink);min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.dead .t{text-decoration:line-through;color:var(--mute)}
+.mute{color:var(--mute);font-size:15px}
+.stat{display:flex;gap:10px;margin:0 0 16px}
+.stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:400 30px/1 "Special Elite",monospace}
+.stat span{font-size:13px;color:var(--mute)}
+.feed li{font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.slip{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Tötenspiel</h1>
+  <p class="sub" id="sub">Zettel ziehen, Gegenstand überreichen, Opfer erledigen.</p>
+  <nav id="nav" hidden><button id="tab-me" aria-pressed="true">Mein Auftrag</button><button id="tab-items" aria-pressed="false">Gegenstände</button><button id="tab-players" aria-pressed="false">Spieler</button></nav>
+</div></header>
+<main>
+  <p id="status" class="mute" hidden></p>
+  <section id="v-start" hidden></section>
+  <section id="v-me" hidden></section>
+  <section id="v-items" hidden>
+    <div class="panel">
+      <b>Gegenstand in den Topf werfen</b>
+      <p class="mute" style="margin:4px 0 0">Die anderen sehen nur, wie viele im Topf sind, nicht welche. Du bekommst nie deinen eigenen Gegenstand, solange es genug andere gibt.</p>
+      <form id="itemForm" class="row"><input type="text" id="itemIn" maxlength="60" placeholder="z. B. Tennisschläger" autocomplete="off"><button class="btn" id="itemAdd">Rein damit</button></form>
+    </div>
+    <div class="stat"><div><b id="potN">0</b><span>Gegenstände im Topf</span></div><div><b id="potP">0</b><span>Leute haben was eingetragen</span></div></div>
+    <h2>Deine Gegenstände</h2>
+    <ul id="myItems"></ul>
+  </section>
+  <section id="v-players" hidden>
+    <div id="admin"></div>
+    <h2>Mitspieler</h2>
+    <ul id="plist"></ul>
+    <div class="panel" style="margin-top:22px"><b>Dein persönlicher Link</b>
+      <p class="mute" style="margin:4px 0 0">Damit kommst du auch auf einem anderen Handy in dein Spiel. Gib ihn niemandem, sonst kann er deinen Zettel sehen.</p>
+      <div class="row"><button class="btn ghost" id="copyMine">Meinen Link kopieren</button><button class="btn ghost" id="logout">Abmelden</button></div></div>
+  </section>
+</main>
+<script>
+{
+/* Zugangsdaten des Supabase-Projekts. Der anon-Schlüssel ist öffentlich gedacht:
+   Die Tabellen sind gesperrt, die App ruft nur die Funktionen aus supabase.sql auf. */
+const SUPABASE_URL='https://yjjnonjttoleuazcnzzy.supabase.co';
+const SUPABASE_KEY='sb_publishable_Hl_aw6lPXC0WUgn0YiIGuQ_T_S9LSjg';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const base=location.origin+location.pathname;
+const S={token:null,st:null,revealed:false,confirmKill:false,busy:false,tab:'me'};
+const store={get(){try{return localStorage.getItem('toeten_token')}catch(e){return null}},set(t){try{t?localStorage.setItem('toeten_token',t):localStorage.removeItem('toeten_token')}catch(e){}}};
+
+async function rpc(fn,args){
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY},body:JSON.stringify(args||{})});
+  const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok)throw new Error(d?.message||('Fehler '+r.status));
+  return d;
+}
+function setStatus(t){$('status').textContent=t||'';$('status').hidden=!t}
+async function act(fn){
+  if(S.busy)return;S.busy=true;render();setStatus('');
+  try{await fn();await refresh()}catch(e){setStatus(e.message)}
+  S.busy=false;render();
+}
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent='Kopiert!';setTimeout(()=>btn.textContent=o,1500)}
+  catch(e){window.prompt('Kopieren:',text)}
+}
+const tabs=['me','items','players'];
+function show(t){S.tab=t;tabs.forEach(x=>{$('tab-'+x).setAttribute('aria-pressed',x===t);$('v-'+x).hidden=x!==t})}
+tabs.forEach(t=>$('tab-'+t).addEventListener('click',()=>show(t)));
+
+/* ---------- Start: neues Spiel, beitreten oder eigenes Spiel laden ---------- */
+async function boot(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('p')){store.set(q.get('p'));history.replaceState(null,'',base)}
+  S.token=store.get();
+  if(S.token){await refresh(true);return}
+  const code=q.get('join');
+  $('v-start').hidden=false;
+  if(code){
+    let name='';try{name=(await rpc('game_info',{p_code:code}))?.name||''}catch(e){}
+    $('v-start').innerHTML=name?`<div class="panel"><b>Du bist zu „${esc(name)}“ eingeladen.</b><p class="mute" style="margin:4px 0 0">Unter welchem Namen kennen dich die anderen?</p>
+      <form id="joinForm" class="row"><input type="text" id="nameIn" maxlength="30" autocomplete="off"><button class="btn pink">Ich bin dabei</button></form></div>`
+      :`<div class="panel">Dieser Einladungslink funktioniert nicht. Frag nach einem neuen.</div>`;
+    S.code=code;
+  }else{
+    $('v-start').innerHTML=`<div class="panel"><b>Neues Spiel starten</b><p class="mute" style="margin:4px 0 0">Du wirst Spielleiter und bekommst einen Einladungslink für deine Freunde.</p>
+      <form id="newForm"><div class="row"><input type="text" id="gameIn" maxlength="40" placeholder="Name der Runde, z. B. Die Jungs" autocomplete="off"></div>
+      <div class="row"><input type="text" id="adminIn" maxlength="30" placeholder="Dein Name" autocomplete="off"><button class="btn pink">Spiel anlegen</button></div></form></div>
+      <p class="mute">Du wurdest eingeladen? Öffne einfach den Link, den du bekommen hast.</p>`;
+  }
+}
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(e.target.id==='joinForm'){const n=$('nameIn').value.trim();if(!n)return;
+    await act(async()=>{const r=await rpc('join_game',{p_code:S.code,p_name:n});store.set(r.token);S.token=r.token;history.replaceState(null,'',base)});}
+  if(e.target.id==='newForm'){const g=$('gameIn').value.trim(),n=$('adminIn').value.trim();if(!g||!n)return;
+    await act(async()=>{const r=await rpc('create_game',{p_game:g,p_name:n});store.set(r.token);S.token=r.token;S.tab='players'});}
+  if(e.target.id==='itemForm'){const t=$('itemIn').value.trim();if(!t)return;
+    await act(async()=>{await rpc('add_item',{p_token:S.token,p_text:t});$('itemIn').value=''});}
+});
+
+async function refresh(first){
+  if(!S.token)return;
+  try{
+    S.st=await rpc('get_state',{p_token:S.token});
+    if(first)setStatus('');
+  }catch(e){
+    if(/Unbekannter Link/.test(e.message)){store.set(null);S.token=null;S.st=null;setStatus(e.message);boot();return}
+    setStatus('Verbindungsproblem: '+e.message);
+  }
+  render();
+}
+
+/* ---------- Anzeige ---------- */
+function render(){
+  const st=S.st;if(!st)return;
+  $('v-start').hidden=true;$('nav').hidden=false;show(S.tab);
+  const g=st.game,me=st.me,round=g.round;
+  const inRound=st.players.filter(p=>p.round===round&&round>0),alive=inRound.filter(p=>p.alive);
+  $('sub').textContent=`${g.name} · `+(g.status==='running'?`Runde ${round} läuft, ${alive.length} von ${inRound.length} leben noch`:g.status==='over'?`Runde ${round} ist vorbei`:'warten auf die Auslosung');
+  const dis=S.busy?'disabled':'';
+
+  let h='';
+  if(st.claim)h+=`<div class="alert"><b>Hat es dich erwischt?</b>${esc(st.claim.killer)} sagt, du hättest „${esc(st.claim.item)}“ angenommen. Stimmt das?
+    <div class="row"><button class="btn" data-a="yes" ${dis}>Ja, ich bin tot</button><button class="btn ghost" data-a="no" ${dis}>Nein, stimmt nicht</button></div></div>`;
+  if(g.status==='over'){
+    h+=`<div class="panel" style="text-align:center"><p class="mute" style="margin:0">Gewinner von Runde ${round}</p><p style="font:400 40px/1.1 'Special Elite',monospace;margin:6px 0">${esc(g.winner)}</p>${g.winner===me.name&&me.alive?'<p>Das bist du. Glückwunsch, du Monster.</p>':''}</div>`;
+  }else if(g.status!=='running'||me.round!==round){
+    h+=`<div class="panel"><b>${g.status==='running'?'Du bist in dieser Runde nicht dabei.':'Noch nicht ausgelost.'}</b><p class="mute" style="margin:4px 0 0">${st.players.length} Spieler, ${st.pot} Gegenstände im Topf. ${st.my_items.length?'':'Wirf unter „Gegenstände“ noch was in den Topf.'}</p></div>`;
+  }else if(!me.alive){
+    h+=`<div class="panel"><b>Du bist raus.</b><p class="mute" style="margin:4px 0 0">${st.death?`${esc(st.death.killer)} hat dich mit „${esc(st.death.item)}“ erwischt. `:''}Dein Auftrag ist an deinen Mörder gegangen.</p></div>`;
+  }else if(st.mission){
+    const m=st.mission;
+    h+=`<div class="slip ${S.revealed?'':'hide'}" id="slip" role="button" tabindex="0" aria-label="Zettel aufdecken oder verdecken">
+      <span class="lab">Dein Opfer</span><div class="big">${esc(m.target)}</div>
+      <span class="lab">Mit diesem Gegenstand</span><div class="big w">${esc(m.item)}</div>
+      <span class="tap">Tippen zum Aufdecken</span></div>`;
+    if(m.pending)h+=`<div class="panel">Warte darauf, dass ${esc(m.target)} bestätigt…</div>`;
+    else if(S.confirmKill)h+=`<div class="panel"><b>Hat ${esc(m.target)} „${esc(m.item)}“ wirklich von dir angenommen?</b><div class="row"><button class="btn pink" id="killYes" ${dis}>Ja, erledigt</button><button class="btn ghost" id="killNo">Doch nicht</button></div></div>`;
+    else h+=`<button class="btn pink" id="kill" style="width:100%">Erledigt! Gegenstand wurde angenommen</button><p class="note">Danach muss ${esc(m.target)} das bestätigen. Dann bekommst du den Auftrag deines Opfers.</p>`;
+  }
+  if(round>0){
+    h+=`<h2>Was bisher geschah</h2>`;
+    h+=st.feed.length?`<ul class="feed">${st.feed.map(k=>`<li><span class="t"><b>${esc(k.killer)}</b> hat <b>${esc(k.victim)}</b> erledigt <small>mit „${esc(k.item)}“</small></span></li>`).join('')}</ul>`:`<p class="mute">Noch keine Opfer in dieser Runde.</p>`;
+  }
+  $('v-me').innerHTML=h;
+
+  $('potN').textContent=st.pot;
+  $('potP').textContent=st.players.filter(p=>p.items>0).length;
+  $('myItems').innerHTML=st.my_items.length?st.my_items.map(i=>`<li><span class="t">${esc(i.text)}</span><button class="x" data-del="${esc(i.id)}" aria-label="Löschen">×</button></li>`).join(''):`<li class="mute">Du hast noch nichts eingetragen.</li>`;
+  $('itemAdd').disabled=S.busy;
+
+  $('plist').innerHTML=st.players.map(p=>{
+    const inR=g.status!=='lobby'&&p.round===round&&round>0,dead=inR&&!p.alive;
+    return `<li class="${dead?'dead':''}"><span class="t">${esc(p.name)}${p.id===me.id?' (du)':''}${p.admin?' · Spielleiter':''}<br><small>${inR?(dead?'tot':'lebt')+(p.kills?` · ${p.kills} erledigt`:''):`${p.items} Gegenstände eingetragen`}</small></span>${me.admin&&g.status!=='running'&&p.id!==me.id?`<button class="x" data-rm="${esc(p.id)}" aria-label="${esc(p.name)} entfernen">×</button>`:''}</li>`}).join('');
+
+  const invite=base+'?join='+encodeURIComponent(g.code);
+  let a=`<div class="panel"><b>Freunde einladen</b><p class="mute" style="margin:4px 0 0">Schick diesen Link in eure Gruppe. Jeder trägt sich selbst ein und bekommt seinen eigenen geheimen Zugang.</p>
+    <div class="row"><button class="btn" id="copyInvite">Einladungslink kopieren</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent('Spielst du Tötenspiel mit? '+invite)}" target="_blank" rel="noopener">Per WhatsApp teilen</a></div>
+    <p class="note">${esc(invite)}</p></div>`;
+  if(me.admin){
+    a+=`<div class="panel"><b>Spielleitung</b>`;
+    if(g.status==='running')a+=`<p class="mute" style="margin:4px 0 0">Runde ${round} läuft. Neue Leute können erst in der nächsten Runde mitmachen.</p><div class="row"><button class="btn ghost" id="lobby" ${dis}>Runde abbrechen, zurück zur Lobby</button></div>`;
+    else a+=`<p class="mute" style="margin:4px 0 0">${st.players.length} Spieler, ${st.pot} Gegenstände. ${st.players.length<3?'Ihr braucht mindestens 3 Spieler.':st.pot<st.players.length?'Weniger Gegenstände als Spieler: manche werden doppelt verlost.':'Alles bereit.'}</p>
+      <div class="row"><button class="btn pink" id="draw" ${S.busy||st.players.length<3||!st.pot?'disabled':''}>${g.status==='over'?'Neue Runde auslosen':'Jetzt auslosen'}</button></div>
+      <p class="note">Ausgelost wird auf dem Server. Auch du siehst nur deinen eigenen Zettel.</p>`;
+    a+=`</div>`;
+  }
+  $('admin').innerHTML=a;
+}
+
+/* ---------- Klicks ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,#slip');if(!t||!S.token)return;
+  if(t.id==='slip'){S.revealed=!S.revealed;render()}
+  else if(t.id==='kill'){S.confirmKill=true;render()}
+  else if(t.id==='killNo'){S.confirmKill=false;render()}
+  else if(t.id==='killYes'){S.confirmKill=false;act(()=>rpc('claim_kill',{p_token:S.token}))}
+  else if(t.dataset.a)act(()=>rpc('answer_claim',{p_token:S.token,p_yes:t.dataset.a==='yes'}));
+  else if(t.dataset.del)act(()=>rpc('delete_item',{p_token:S.token,p_id:t.dataset.del}));
+  else if(t.dataset.rm)act(()=>rpc('remove_player',{p_token:S.token,p_id:t.dataset.rm}));
+  else if(t.id==='draw'){S.revealed=false;act(()=>rpc('draw',{p_token:S.token}))}
+  else if(t.id==='lobby')act(()=>rpc('to_lobby',{p_token:S.token}));
+  else if(t.id==='copyInvite')copy(base+'?join='+encodeURIComponent(S.st.game.code),t);
+  else if(t.id==='copyMine')copy(base+'?p='+S.token,t);
+  else if(t.id==='logout'){store.set(null);location.href=base}
+});
+document.addEventListener('keydown',e=>{if(e.target.id==='slip'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.revealed=!S.revealed;render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.revealed){S.revealed=false;render()}}else refresh()});
+setInterval(()=>{if(!document.hidden&&!S.busy&&document.activeElement?.tagName!=='INPUT')refresh()},10000);
+boot().catch(e=>setStatus('Fehler beim Start: '+e.message));
+}
+</script>
+</body>
+</html>
