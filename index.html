@@ -3,66 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tötenspiel</title>
+<title>JOGO DE TÖTEN</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4eee4,#1a0609);--field:light-dark(#6b1020,#3a0b13);--onfield:#f8ece6;--ink:light-dark(#22090d,#f3e6e0);--mute:light-dark(#76605f,#c3a7a6);--paper:light-dark(#fffdf8,#f6efe3);--pink:light-dark(#d6244a,#ff5c7a);--line:light-dark(#dccfc0,#4a1a22);--card:light-dark(#fff,#260a10)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0b0405;--ink:#f1e4e1;--mute:#b79c99;--blood:#8f0a14;--red:#e0182b;--line:#3d1218;--card:rgba(22,7,9,.88);--onfield:#fbe9e7}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.top{background:var(--field);color:var(--onfield);padding:18px max(4vw,16px) 0}
-.top .in{max-width:620px;margin:0 auto}
-h1{font:400 clamp(34px,8vw,48px)/1.05 "Special Elite",Georgia,monospace;margin:0 0 4px}
-.sub{color:#e9c9c9;font-size:15px;margin:0 0 14px}
-nav{display:flex;gap:4px}
-nav button{flex:1;border:0;background:none;color:#f0d6d6;padding:12px 6px;min-height:46px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600}
-nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
-main{max-width:620px;margin:0 auto;padding:20px max(4vw,16px) 48px}
-.slip{background:var(--paper);color:#22090d;border-radius:4px;padding:26px 22px 22px;box-shadow:0 2px 0 #0002,0 18px 40px #0003;transform:rotate(-1.2deg);position:relative;min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;margin:6px 4px 22px}
-.slip::before{content:"";position:absolute;top:-9px;left:50%;width:80px;height:22px;margin-left:-40px;background:#f1d98a;opacity:.75;transform:rotate(3deg)}
-.slip .lab{font-size:13px;color:#7a5a58;letter-spacing:.02em}
-.slip .big{font:400 clamp(28px,7.5vw,40px)/1.1 "Special Elite",monospace;margin:2px 0 14px;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg) url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iNDIwIiB2aWV3Qm94PSIwIDAgNDIwIDQyMCI+PGcgb3BhY2l0eT0iLjM4Ij48Y2lyY2xlIGN4PSI4MCIgY3k9IjkwIiByPSIxMi42IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMTAwLjYiIGN5PSI4Mi41IiByPSI0LjMiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSIxMDMuOSIgY3k9Ijk5LjYiIHI9IjQuMiIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjEwNy44IiBjeT0iODguNyIgcj0iMi44IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iNjEuMCIgY3k9IjEwNi42IiByPSIxLjgiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSI2My43IiBjeT0iOTQuMCIgcj0iMi4xIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMTA1LjEiIGN5PSI5OS43IiByPSIyLjIiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSI4MC4zIiBjeT0iMTEwLjYiIHI9IjUuMSIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjMzMCIgY3k9IjMwMCIgcj0iOS45IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzQ0LjgiIGN5PSIzMDguMiIgcj0iMy4wIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzQ2LjIiIGN5PSIyODUuNCIgcj0iNC4wIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzI3LjEiIGN5PSIzMTYuMiIgcj0iMi40IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzQ3LjYiIGN5PSIyODQuMiIgcj0iMS44IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzM2LjMiIGN5PSIzMTIuNiIgcj0iMi4wIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzExLjMiIGN5PSIzMDEuOCIgcj0iMi4xIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMzQ2LjUiIGN5PSIzMDAuNCIgcj0iMi41IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iNjAiIHI9IjYuMyIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjIzNi4zIiBjeT0iNTMuOSIgcj0iMi4yIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMjM3LjkiIGN5PSI1OC44IiByPSIyLjIiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSIyNjMuNyIgY3k9IjY0LjgiIHI9IjIuNCIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjI1OS42IiBjeT0iNTAuMyIgcj0iMS42IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iMjQzLjciIGN5PSI2NC43IiByPSIyLjEiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSIyNTcuMCIgY3k9IjYyLjkiIHI9IjEuMiIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjI1NS4yIiBjeT0iNjguNCIgcj0iMC45IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzNDAiIHI9IjguMSIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjcwLjYiIGN5PSIzNDAuMCIgcj0iMS4zIiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iNTMuOSIgY3k9IjM0Ny4wIiByPSIzLjMiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSI1Mi4wIiBjeT0iMzMzLjAiIHI9IjEuNyIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjUyLjYiIGN5PSIzNTAuNiIgcj0iMS40IiBmaWxsPSIjN2QwYTEyIi8+PGNpcmNsZSBjeD0iNzEuNCIgY3k9IjMyMy45IiByPSIyLjMiIGZpbGw9IiM3ZDBhMTIiLz48Y2lyY2xlIGN4PSI1MC4xIiBjeT0iMzQxLjAiIHI9IjEuMyIgZmlsbD0iIzdkMGExMiIvPjxjaXJjbGUgY3g9IjUzLjUiIGN5PSIzNDkuOSIgcj0iMy4yIiBmaWxsPSIjN2QwYTEyIi8+PC9nPjxnIG9wYWNpdHk9Ii4yIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMjAwKSByb3RhdGUoLTI4KSBzY2FsZSgxLjMpIj48cGF0aCBkPSJNMCAwIEw0NiAtNiBRNTggLTIgNjAgNCBMMCA2IFoiIGZpbGw9IiNjZmM2YzQiLz48cGF0aCBkPSJNMCAwIEw0NiAtNiBRNTggLTIgNjAgNCBMMCA2WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iLTMwIiB5PSItNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzJhMWExNCIvPjxjaXJjbGUgY3g9Ii0yMiIgY3k9IjIiIHI9IjEuNiIgZmlsbD0iIzhkN2I2YiIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjIiIHI9IjEuNiIgZmlsbD0iIzhkN2I2YiIvPjxwYXRoIGQ9Ik0zMCAyIFE0MCAzIDUyIDQgTDUyIDYgTDMwIDZaIiBmaWxsPSIjOWIwZjE5Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAxMjApIHJvdGF0ZSgxNDUpIHNjYWxlKDEpIj48cGF0aCBkPSJNMCAwIEw0NiAtNiBRNTggLTIgNjAgNCBMMCA2IFoiIGZpbGw9IiNjZmM2YzQiLz48cGF0aCBkPSJNMCAwIEw0NiAtNiBRNTggLTIgNjAgNCBMMCA2WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iLTMwIiB5PSItNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzJhMWExNCIvPjxjaXJjbGUgY3g9Ii0yMiIgY3k9IjIiIHI9IjEuNiIgZmlsbD0iIzhkN2I2YiIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjIiIHI9IjEuNiIgZmlsbD0iIzhkN2I2YiIvPjxwYXRoIGQ9Ik0zMCAyIFE0MCAzIDUyIDQgTDUyIDYgTDMwIDZaIiBmaWxsPSIjOWIwZjE5Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MCAzODApIHJvdGF0ZSgyMCkgc2NhbGUoMC45KSI+PHBhdGggZD0iTTAgMCBMNDYgLTYgUTU4IC0yIDYwIDQgTDAgNiBaIiBmaWxsPSIjY2ZjNmM0Ii8+PHBhdGggZD0iTTAgMCBMNDYgLTYgUTU4IC0yIDYwIDQgTDAgNloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIvPjxyZWN0IHg9Ii0zMCIgeT0iLTQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiMyYTFhMTQiLz48Y2lyY2xlIGN4PSItMjIiIGN5PSIyIiByPSIxLjYiIGZpbGw9IiM4ZDdiNmIiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSIyIiByPSIxLjYiIGZpbGw9IiM4ZDdiNmIiLz48cGF0aCBkPSJNMzAgMiBRNDAgMyA1MiA0IEw1MiA2IEwzMCA2WiIgZmlsbD0iIzliMGYxOSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMCA0MCkgcm90YXRlKDYwKSBzY2FsZSgwLjgpIj48cGF0aCBkPSJNMCAwIEw0NiAtNiBRNTggLTIgNjAgNCBMMCA2IFoiIGZpbGw9IiNjZmM2YzQiLz48cGF0aCBkPSJNMCAwIEw0NiAtNiBRNTggLTIgNjAgNCBMMCA2WiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iLTMwIiB5PSItNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0iIzJhMWExNCIvPjxjaXJjbGUgY3g9Ii0yMiIgY3k9IjIiIHI9IjEuNiIgZmlsbD0iIzhkN2I2YiIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjIiIHI9IjEuNiIgZmlsbD0iIzhkN2I2YiIvPjxwYXRoIGQ9Ik0zMCAyIFE0MCAzIDUyIDQgTDUyIDYgTDMwIDZaIiBmaWxsPSIjOWIwZjE5Ii8+PC9nPjwvZz48L3N2Zz4=") repeat;background-attachment:fixed;color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,a{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:radial-gradient(120% 140% at 30% 0,#b30f1c 0,#6e0710 55%,#3a0308 100%);color:var(--onfield);padding:22px max(4vw,16px) 6px;position:relative;overflow:hidden}
+.top .in{max-width:760px;margin:0 auto;position:relative;z-index:1;padding-right:min(34vw,240px)}
+h1{font:400 clamp(40px,10vw,76px)/.95 Creepster,"Special Elite",fantasy;margin:0 0 6px;letter-spacing:.02em;text-shadow:0 3px 0 #2a0005,0 0 24px #ff1a2c55}
+.sub{color:#f4c9c9;font-size:15px;margin:0 0 10px}
+.hero{position:absolute;right:max(2vw,6px);top:50%;transform:translateY(-50%);width:min(36vw,280px);height:auto;filter:drop-shadow(0 8px 14px #0008)}
+@media(min-width:900px){.hero{right:calc(50% - 400px)}}
+.drip{display:block;width:100%;height:56px;margin-top:-1px;filter:drop-shadow(0 4px 4px #0007)}
+.navw{max-width:760px;margin:-28px auto 0;padding:0 max(4vw,16px);position:relative;z-index:2}
+nav{display:flex;gap:6px;background:#160609e6;border:1px solid var(--line);border-radius:14px;padding:5px;backdrop-filter:blur(4px)}
+nav button{flex:1;border:0;background:none;color:#e6c3c0;padding:10px 6px;min-height:46px;border-radius:10px;cursor:pointer;font-weight:600}
+nav button[aria-pressed=true]{background:var(--blood);color:#fff;box-shadow:inset 0 -3px 0 #4a0309}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+.slip{background:#f3ece0;color:#22090d;border-radius:3px;padding:28px 24px 24px;box-shadow:0 2px 0 #0004,0 22px 50px #000a;transform:rotate(-1.4deg);position:relative;min-height:240px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;margin:10px 4px 26px;overflow:hidden}
+.slip::after{content:"";position:absolute;right:-18px;bottom:-22px;width:120px;height:120px;background:radial-gradient(circle,#9b0f19cc 0 28%,transparent 29%),radial-gradient(circle at 20% 30%,#9b0f19aa 0 8%,transparent 9%),radial-gradient(circle at 75% 15%,#9b0f19aa 0 6%,transparent 7%);pointer-events:none}
+.slip::before{content:"";position:absolute;top:-6px;left:50%;width:84px;height:22px;margin-left:-42px;background:#d9c690;opacity:.8;transform:rotate(3deg)}
+.slip .lab{font-size:13px;color:#7a5a58}
+.slip .big{font:400 clamp(28px,7vw,42px)/1.1 "Special Elite",monospace;margin:2px 0 14px;overflow-wrap:anywhere;position:relative;z-index:1}
 .slip .big.w{color:#b3132f}
 .slip.hide .big{filter:blur(14px);user-select:none}
-.slip .tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 22px "Special Elite",monospace;color:#6b1020}
+.slip .tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 26px Creepster,"Special Elite",fantasy;color:#8f0a14;letter-spacing:.04em;z-index:2}
 .slip:not(.hide) .tap{display:none}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
-.alert{background:var(--pink);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px}
-.alert b{display:block;font-size:18px;margin-bottom:6px}
-h2{font:400 24px/1.1 "Special Elite",monospace;margin:22px 0 10px}
-.btn{min-height:46px;border:0;border-radius:12px;background:var(--field);color:var(--onfield);font-weight:700;padding:0 18px;cursor:pointer}
-.btn.pink{background:var(--pink);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 10px 30px #0006}
+.alert{background:linear-gradient(#c3121f,#7c0711);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 0 0 1px #ff3b4b55,0 12px 30px #000a}
+.alert b{display:block;font:400 26px/1.1 Creepster,fantasy;letter-spacing:.03em;margin-bottom:6px}
+h2{font:400 30px/1.1 Creepster,"Special Elite",fantasy;letter-spacing:.03em;color:#ff4a58;margin:26px 0 10px;text-shadow:0 2px 0 #2a0005}
+.btn{min-height:46px;border:0;border-radius:12px;background:#2a0b10;color:var(--onfield);font-weight:700;padding:0 18px;cursor:pointer;border:1px solid #5a1a22}
+.btn.pink{background:linear-gradient(#d0141f,#8f0a14);border-color:#ff4a5866;color:#fff;box-shadow:0 6px 18px #8f0a1466}
 .btn.ghost{background:none;border:1px solid currentColor;color:inherit;font-weight:600}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-input[type=text]{flex:1 1 200px;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px}
+input[type=text]{flex:1 1 200px;font-size:16px;padding:11px 12px;border:1px solid #5a1a22;border-radius:10px;background:#0d0305;color:var(--ink);min-height:46px}
+input::placeholder{color:#8d6f6c}
 ul{list-style:none;padding:0;margin:0}
 li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
 li .t{flex:1;overflow-wrap:anywhere}
 li small{color:var(--mute);font-size:14px}
-li .x{border:0;background:none;color:var(--pink);min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
-.dead .t{text-decoration:line-through;color:var(--mute)}
+li .x{border:0;background:none;color:var(--red);min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.dead .t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--mute)}
 .mute{color:var(--mute);font-size:15px}
 .stat{display:flex;gap:10px;margin:0 0 16px}
 .stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font:400 30px/1 "Special Elite",monospace}
+.stat b{display:block;font:400 36px/1 Creepster,fantasy;color:#ff4a58}
 .stat span{font-size:13px;color:var(--mute)}
 .feed li{font-size:15px}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
+.note{font-size:13px;color:var(--mute);margin-top:10px;overflow-wrap:anywhere}
+#plist,#myItems,.feed{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+#plist li:last-child,#myItems li:last-child,.feed li:last-child{border-bottom:0}
 [hidden]{display:none!important}
+@media(max-width:520px){.top .in{padding-right:30vw}.hero{width:32vw;top:34%}h1{font-size:clamp(36px,11vw,52px)}}
 @media(prefers-reduced-motion:reduce){.slip{transform:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <h1>Tötenspiel</h1>
+<header class="top"><svg class="hero" viewBox="0 0 200 120" aria-hidden="true"><g transform="rotate(-24 100 60)"><path d="M40 52 L150 40 Q178 46 182 58 L40 66 Z" fill="#e8e1df"/><path d="M40 52 L150 40 Q178 46 182 58" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/><path d="M95 50 Q120 47 160 48 Q172 54 176 59 L95 63Z" fill="#a50d18"/><rect x="-10" y="49" width="52" height="20" rx="5" fill="#24130e"/><rect x="38" y="44" width="6" height="30" rx="2" fill="#6d5b4b"/><circle cx="4" cy="59" r="2.5" fill="#9b8676"/><circle cx="22" cy="59" r="2.5" fill="#9b8676"/></g><path d="M118 74 q3 10 0 18 a3 3 0 0 0 6 0 q-3 -8 0 -18z" fill="#a50d18"/><path d="M136 70 q2 6 0 11 a2.4 2.4 0 0 0 4.8 0 q-2 -5 0 -11z" fill="#a50d18"/><ellipse cx="122" cy="112" rx="16" ry="3.5" fill="#a50d18"/></svg><div class="in">
+  <h1>JOGO DE TÖTEN</h1>
   <p class="sub" id="sub">Zettel ziehen, Gegenstand überreichen, Opfer erledigen.</p>
-  <nav id="nav" hidden><button id="tab-me" aria-pressed="true">Mein Auftrag</button><button id="tab-items" aria-pressed="false">Gegenstände</button><button id="tab-players" aria-pressed="false">Spieler</button></nav>
 </div></header>
+<svg class="drip" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a040b"/><stop offset="1" stop-color="#3a0308"/></linearGradient></defs><path d="M0 0H1200V14C1193 14 1184 16 1184 15A7 7 0 0 1 1170 15C1170 16 1162 14 1155 14C1151 14 1148 18 1148 21A7 7 0 0 1 1134 21C1134 18 1130 14 1126 14C1117 14 1102 16 1102 13A7 7 0 0 1 1088 13C1088 16 1073 14 1064 14C1060 14 1057 26 1057 48A7 7 0 0 1 1044 48C1044 26 1041 14 1037 14C1033 14 1030 23 1030 37A7 7 0 0 1 1016 37C1016 23 1012 14 1008 14C1004 14 1001 18 1001 22A7 7 0 0 1 987 22C987 18 984 14 980 14C970 14 954 19 954 23A7 7 0 0 1 940 23C940 19 925 14 915 14C906 14 892 18 892 22A7 7 0 0 1 878 22C878 18 863 14 854 14C848 14 842 16 842 13A7 7 0 0 1 828 13C828 16 821 14 815 14C809 14 800 18 800 19A7 7 0 0 1 786 19C786 18 778 14 772 14C763 14 748 17 748 17A7 7 0 0 1 734 17C734 17 720 14 711 14C706 14 702 18 702 22A7 7 0 0 1 688 22C688 18 685 14 680 14C673 14 663 16 663 14A7 7 0 0 1 649 14C649 16 639 14 632 14C623 14 608 16 608 13A7 7 0 0 1 594 13C594 16 580 14 571 14C563 14 550 28 550 52A7 7 0 0 1 536 52C536 28 523 14 515 14C508 14 500 28 500 53A7 7 0 0 1 486 53C486 28 477 14 470 14C463 14 453 17 453 17A7 7 0 0 1 439 17C439 17 429 14 422 14C412 14 394 17 394 16A7 7 0 0 1 380 16C380 17 363 14 353 14C344 14 331 18 331 20A7 7 0 0 1 317 20C317 18 304 14 295 14C287 14 276 17 276 17A7 7 0 0 1 262 17C262 17 250 14 242 14C237 14 233 18 233 21A7 7 0 0 1 219 21C219 18 215 14 210 14C203 14 194 31 194 64A7 7 0 0 1 180 64C180 31 171 14 164 14C156 14 146 16 146 13A7 7 0 0 1 132 13C132 16 121 14 113 14C104 14 90 18 90 22A7 7 0 0 1 76 22C76 18 62 14 53 14C46 14 37 28 37 54A7 7 0 0 1 23 54C23 28 14 14 7 14C-2 14 10 18 10 20A7 7 0 0 1 -4 20C-4 18 9 14 0 14Z" fill="url(#dg)"/></svg>
+<div class="navw"><nav id="nav" hidden><button id="tab-me" aria-pressed="true">Mein Auftrag</button><button id="tab-items" aria-pressed="false">Gegenstände</button><button id="tab-players" aria-pressed="false">Spieler</button></nav></div>
 <main>
   <p id="status" class="mute" hidden></p>
   <section id="v-start" hidden></section>
@@ -175,7 +184,7 @@ function render(){
   if(st.claim)h+=`<div class="alert"><b>Hat es dich erwischt?</b>${esc(st.claim.killer)} sagt, du hättest „${esc(st.claim.item)}“ angenommen. Stimmt das?
     <div class="row"><button class="btn" data-a="yes" ${dis}>Ja, ich bin tot</button><button class="btn ghost" data-a="no" ${dis}>Nein, stimmt nicht</button></div></div>`;
   if(g.status==='over'){
-    h+=`<div class="panel" style="text-align:center"><p class="mute" style="margin:0">Gewinner von Runde ${round}</p><p style="font:400 40px/1.1 'Special Elite',monospace;margin:6px 0">${esc(g.winner)}</p>${g.winner===me.name&&me.alive?'<p>Das bist du. Glückwunsch, du Monster.</p>':''}</div>`;
+    h+=`<div class="panel" style="text-align:center"><p class="mute" style="margin:0">Gewinner von Runde ${round}</p><p style="font:400 48px/1.1 Creepster,fantasy;color:#ff4a58;margin:6px 0">${esc(g.winner)}</p>${g.winner===me.name&&me.alive?'<p>Das bist du. Glückwunsch, du Monster.</p>':''}</div>`;
   }else if(g.status!=='running'||me.round!==round){
     h+=`<div class="panel"><b>${g.status==='running'?'Du bist in dieser Runde nicht dabei.':'Noch nicht ausgelost.'}</b><p class="mute" style="margin:4px 0 0">${st.players.length} Spieler, ${st.pot} Gegenstände im Topf. ${st.my_items.length?'':'Wirf unter „Gegenstände“ noch was in den Topf.'}</p></div>`;
   }else if(!me.alive){
@@ -207,7 +216,7 @@ function render(){
 
   const invite=base+'?join='+encodeURIComponent(g.code);
   let a=`<div class="panel"><b>Freunde einladen</b><p class="mute" style="margin:4px 0 0">Schick diesen Link in eure Gruppe. Jeder trägt sich selbst ein und bekommt seinen eigenen geheimen Zugang.</p>
-    <div class="row"><button class="btn" id="copyInvite">Einladungslink kopieren</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent('Spielst du Tötenspiel mit? '+invite)}" target="_blank" rel="noopener">Per WhatsApp teilen</a></div>
+    <div class="row"><button class="btn" id="copyInvite">Einladungslink kopieren</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent('Spielst du JOGO DE TÖTEN mit? '+invite)}" target="_blank" rel="noopener">Per WhatsApp teilen</a></div>
     <p class="note">${esc(invite)}</p></div>`;
   if(me.admin){
     a+=`<div class="panel"><b>Spielleitung</b>`;

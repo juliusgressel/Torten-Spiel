@@ -1,4 +1,4 @@
-# Tötenspiel
+# JOGO DE TÖTEN
 
 Geheime Aufträge für den Freundeskreis. Läuft auf GitHub Pages, Daten in Supabase.
 
